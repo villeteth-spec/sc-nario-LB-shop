@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noël au LB Shop</title>
+<meta name="claude:search" content="Scénario pédagogique de Noël pour une classe de première bac pro Métiers du commerce et de la vente, sur deux séances au magasin pédagogique. Mission 1 : inventaire par catégorie avec un tableau à remplir (quantités, prix, montants). Mission 2 : fiche produit puis jeu de rôle vendeur-client filmé. Page festive rouge, vert sapin et or, avec neige et cadeaux.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;600;800&display=swap">
+<style>
+/* VOICE: chaleureux, festif, clair pour des élèves de 1re pro (dont certains en difficulté)
+   IDEA: une étiquette-cadeau / un calendrier de l'Avent du magasin
+   PICTURE: la vitrine du LB Shop sous la neige, sapin et paquets
+   COLOUR and TYPE: vert sapin dominant, rouge Noël en soutien, or en accent ; Mountains of Christmas + Nunito
+   LAYOUT: bandeau sapin, organisation, puis deux missions en grandes cartes */
+:root{color-scheme:light dark;--bg:light-dark(#fffaf3,#0f1a14);--card:light-dark(#ffffff,#18261e);--ink:light-dark(#1d2a22,#f3efe6);--mute:light-dark(#55645a,#b6c2b9);--fir:#0f5132;--fir2:#14683f;--red:light-dark(#c4122f,#ff5a6e);--redbg:light-dark(#fde8eb,#3a1519);--gold:#e8b931;--goldbg:light-dark(#fff4d1,#3a3115);--line:light-dark(#e6ddcc,#2c3d33);--greenbg:light-dark(#e6f3ec,#173325)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.xmas{font-family:"Mountains of Christmas",Georgia,serif;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(34px,5vw,48px);color:var(--fir2)}:root[data-theme=dark] h2{color:#7fd6a3}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) h2{color:#7fd6a3}}
+h3{font-size:20px;margin:0 0 8px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
+button{min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--fir2);background:var(--fir2);color:#fff;font-weight:800;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink)}button.red{background:var(--red);border-color:var(--red)}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input,select,textarea{min-height:44px;width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{.noprint{display:none!important}body{background:#fff;color:#000}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--fir);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
+.hero h1{font-size:clamp(46px,7vw,76px);color:#fff}
+.hero h1 span{color:var(--gold)}
+.hero p{max-width:60ch;color:#e3f1e8}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.tag{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);padding:6px 12px;border-radius:999px;font-weight:700;font-size:15px;white-space:nowrap}
+.snow{position:absolute;inset:0;pointer-events:none}
+.snow i{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.8;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(560px)}}
+.hero svg{width:100%;height:auto;max-height:340px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}}
+</style>
+<header class="hero band">
+  <div class="snow" id="snow" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <h1>Noël au <span>LB Shop</span></h1>
+      <p>Grande nouvelle : le LB Shop va bientôt <b>ouvrir ses portes au public</b>… mais rien n'est prêt ! Pendant les deux dernières séances avant les vacances, vous devenez l'équipe de vente qui prépare l'ouverture : d'abord connaître son stock, ensuite savoir vendre.</p>
+      <div class="tags">
+        <span class="tag">1re Bac Pro MCV option A</span>
+        <span class="tag">2 séances</span>
+        <span class="tag">Groupe 1 · 8h–10h</span>
+        <span class="tag">Groupe 2 · 10h–12h</span>
+        <span class="tag">3 équipes de 4</span>
+      </div>
+      <nav class="tags noprint" aria-label="Sommaire">
+        <a class="tag" style="color:#fff" href="#organisation">Organisation</a>
+        <a class="tag" style="color:#fff" href="#mission1">Mission 1 · Inventaire</a>
+        <a class="tag" style="color:#fff" href="#mission2">Mission 2 · Jeu de rôle</a>
+      </nav>
+    </div>
+    <svg viewBox="0 0 420 330" role="img" aria-label="Vitrine du LB Shop sous la neige avec un sapin et des cadeaux">
+      <defs><linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a8"/><stop offset="1" stop-color="#f4b942"/></linearGradient></defs>
+      <rect x="30" y="70" width="360" height="240" rx="10" fill="#7a1222"/>
+      <path d="M20 80 L210 20 L400 80 Z" fill="#a3172d"/>
+      <path d="M20 80 Q60 66 100 80 Q140 92 180 78 Q220 64 260 80 Q300 94 340 78 Q370 68 400 80 L400 92 L20 92Z" fill="#fff"/>
+      <rect x="140" y="98" width="140" height="34" rx="6" fill="#0f5132"/>
+      <text x="210" y="122" text-anchor="middle" font-family="Mountains of Christmas, Georgia, serif" font-weight="700" font-size="24" fill="#e8b931">LB Shop</text>
+      <rect x="55" y="148" width="190" height="140" rx="8" fill="url(#win)"/>
+      <rect x="55" y="148" width="190" height="140" rx="8" fill="none" stroke="#fff" stroke-width="5"/>
+      <g transform="translate(150 162)">
+        <path d="M0 0 L-34 50 H34Z M0 30 L-44 92 H44Z" fill="#14683f"/>
+        <rect x="-7" y="92" width="14" height="16" fill="#6b3b1f"/>
+        <path d="M0 -12 l4 9 10 1 -8 6 3 10 -9 -6 -9 6 3 -10 -8 -6 10 -1z" fill="#e8b931"/>
+        <circle cx="-14" cy="44" r="4" fill="#c4122f"/><circle cx="16" cy="60" r="4" fill="#fff"/><circle cx="-22" cy="78" r="4" fill="#e8b931"/><circle cx="20" cy="84" r="4" fill="#c4122f"/>
+      </g>
+      <g><rect x="70" y="248" width="34" height="30" fill="#c4122f"/><rect x="84" y="248" width="6" height="30" fill="#e8b931"/><rect x="200" y="254" width="30" height="24" fill="#fff"/><rect x="212" y="254" width="6" height="24" fill="#c4122f"/></g>
+      <rect x="270" y="160" width="95" height="150" rx="6" fill="#4a0b15"/>
+      <circle cx="345" cy="240" r="5" fill="#e8b931"/>
+      <circle cx="317" cy="190" r="22" fill="none" stroke="#14683f" stroke-width="9"/>
+      <path d="M309 206 l8 10 8 -10" fill="#c4122f"/>
+      <path d="M0 310 Q100 296 210 308 Q320 318 420 304 V330 H0Z" fill="#fff"/>
+    </svg>
+  </div>
+</header>
+
+<style>
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+.grp h3{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.time{color:var(--red);font-weight:800;white-space:nowrap}
+.team{background:var(--greenbg);border-radius:12px;padding:10px 12px;font-weight:700}
+.team small{display:block;font-weight:600;color:var(--mute)}
+.plan{list-style:none;margin:0;padding:0}
+.plan li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.plan b.t{font-size:18px;color:var(--red);white-space:nowrap}
+.note{background:var(--goldbg);border-radius:12px;padding:12px 14px;font-size:16px}
+table.rep{width:100%;border-collapse:collapse}
+table.rep th,table.rep td{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+</style>
+<section class="band" id="organisation">
+  <div class="wrap">
+    <div class="card" style="border:3px solid var(--gold);margin-bottom:24px">
+      <h3>🎄 Situation professionnelle</h3>
+      <p style="margin:0">Vous êtes employé(e)s du <b>LB Shop</b>. La direction annonce que le magasin va <b>prochainement ouvrir au public</b>, en pleine période de Noël. Problème : une partie des produits n'est pas répertoriée, les quantités ne sont pas à jour, aucun prix de vente n'est fixé et l'équipe ne s'est jamais entraînée face à de vrais clients. Votre responsable vous confie deux missions pour être prêts le jour J :</p>
+      <ul style="margin-bottom:0"><li><b>Mission 1</b> : faire l'inventaire du magasin, catégorie par catégorie, et proposer les prix de vente.</li><li><b>Mission 2</b> : vous entraîner à conseiller et vendre un produit à un client, en vous filmant pour progresser.</li></ul>
+    </div>
+    <h2>Organisation des deux séances</h2>
+    <p style="max-width:70ch">Chaque séance accueille deux groupes l'un après l'autre. Dans chaque groupe, les élèves travaillent en <b>3 équipes de 4</b>. Les deux groupes font les mêmes missions : séance 1 = inventaire en équipes de 4, séance 2 = jeu de rôle filmé <b>en binômes</b> (chaque équipe de 4 se coupe en 2 binômes).</p>
+    <div class="grid2">
+      <div class="card grp">
+        <h3>Groupe 1 <span class="time">8h – 10h</span></h3>
+        <div class="grid3"><div class="team">Équipe 1<small>4 élèves</small></div><div class="team">Équipe 2<small>4 élèves</small></div><div class="team">Équipe 3<small>4 élèves</small></div></div>
+      </div>
+      <div class="card grp">
+        <h3>Groupe 2 <span class="time">10h – 12h</span></h3>
+        <div class="grid3"><div class="team">Équipe 1<small>4 élèves</small></div><div class="team">Équipe 2<small>4 élèves</small></div><div class="team">Équipe 3<small>4 élèves</small></div></div>
+      </div>
+    </div>
+
+    <div class="grid2" style="margin-top:20px">
+      <div class="card">
+        <h3>Séance 1 · Mission 1 « L'inventaire de Noël »</h3>
+        <ul class="plan">
+          <li><b class="t">10 min</b><span>Accueil, présentation de la mission, attribution des catégories et des rôles.</span></li>
+          <li><b class="t">20 min</b><span>Repérage du rayon et de la réserve : on sort tous les produits de sa catégorie.</span></li>
+          <li><b class="t">60 min</b><span>Comptage et saisie dans le tableau d'inventaire (produits existants + nouveaux produits).</span></li>
+          <li><b class="t">20 min</b><span>Vérification des calculs, proposition des prix de vente, rangement du rayon.</span></li>
+          <li><b class="t">10 min</b><span>Bilan oral : chaque équipe annonce sa valeur de stock.</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Séance 2 · Mission 2 « Le vendeur de Noël »</h3>
+        <ul class="plan">
+          <li><b class="t">10 min</b><span>Accueil, formation des binômes (6 binômes par groupe), chaque élève choisit un produit du LB Shop.</span></li>
+          <li><b class="t">35 min</b><span>Fiche produit + argumentaire + questions de découverte.</span></li>
+          <li><b class="t">15 min</b><span>Répétition à deux, tirage de la carte client de Noël.</span></li>
+          <li><b class="t">45 min</b><span>Tournage en binôme : 2 ventes filmées (chacun est vendeur une fois, client une fois).</span></li>
+          <li><b class="t">15 min</b><span>Chaque binôme regarde ses 2 vidéos, puis chacun fait son auto-évaluation.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:20px">
+      <h3>Répartition des catégories pour l'inventaire</h3>
+      <p style="margin-top:0;color:var(--mute)">Chaque équipe inventorie <b>une seule catégorie</b>. La répartition ci-dessous est une proposition, tu peux la modifier avec les menus.</p>
+      <div class="scroll"><table class="rep" id="repTable"></table></div>
+      <p class="note" id="repLeft" style="margin-bottom:0"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.mission{background:var(--redbg)}
+.mhead{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.badge{background:var(--red);color:#fff;font-weight:800;border-radius:14px;padding:10px 16px;font-size:18px;white-space:nowrap}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start}
+.steps li::before{content:counter(s);width:40px;height:40px;border-radius:50%;background:var(--fir2);color:#fff;font-weight:800;display:grid;place-items:center}
+.roles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:860px){.roles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.roles{grid-template-columns:1fr}}
+.role{background:var(--card);border:2px dashed var(--gold);border-radius:14px;padding:12px}
+.role b{display:block;color:var(--red)}
+details.help{background:var(--goldbg);border-radius:14px;padding:12px 16px;margin-top:14px}
+details.help summary{cursor:pointer;font-weight:800;min-height:28px}
+.comp{font-size:15px;color:var(--mute)}
+</style>
+<section class="band mission" id="mission1">
+  <div class="wrap">
+    <div class="mhead"><span class="badge">Mission 1</span><h2>L'inventaire de Noël</h2></div>
+    <div class="grid2">
+      <div class="card">
+        <h3>🎯 Ce que vous devez faire</h3>
+        <p style="margin-top:0">Impossible d'ouvrir au public sans savoir ce qu'on a en stock et à quel prix le vendre ! Tous les produits du LB Shop ne sont pas encore répertoriés par catégorie : chaque équipe <b>met à jour le stock</b> de <b>la</b> catégorie qui lui est confiée et <b>ajoute les nouveaux produits</b>.</p>
+        <ol class="steps">
+          <li><span>Je regarde dans la répartition quelle catégorie mon équipe doit traiter.</span></li>
+          <li><span>Nous rassemblons tous les produits de la catégorie (rayon <b>et</b> réserve).</span></li>
+          <li><span>Pour chaque produit différent, nous remplissons une ligne du tableau.</span></li>
+          <li><span>Nous comptons la quantité deux fois (compteur puis vérificateur).</span></li>
+          <li><span>Le montant se calcule tout seul : on vérifie qu'il est logique.</span></li>
+          <li><span>Nous proposons un prix de vente pour chaque produit, puis nous rangeons le rayon.</span></li>
+        </ol>
+        <p class="comp">Bloc 4A « Animer et gérer l'espace commercial » : gestion des stocks, inventaire, fixation du prix de vente.</p>
+      </div>
+      <div class="card">
+        <h3>👥 Les rôles dans l'équipe de 4</h3>
+        <div class="roles">
+          <div class="role"><b>Le compteur</b>Sort les produits, lit les étiquettes, compte.</div>
+          <div class="role"><b>Le secrétaire</b>Remplit le tableau sur l'ordinateur.</div>
+          <div class="role"><b>Le vérificateur</b>Recompte et contrôle les calculs.</div>
+          <div class="role"><b>Le chef de rayon</b>Range, regroupe, étiquette les produits.</div>
+        </div>
+        <p class="note" style="margin-bottom:0">On peut changer de rôle à mi-séance : tout le monde doit savoir compter <b>et</b> remplir le tableau.</p>
+        <details class="help">
+          <summary>🎁 Coup de pouce : comprendre les colonnes</summary>
+          <ul>
+            <li><b>Dénomination</b> : le nom précis du produit (« Body manches longues rayé »), pas juste « body ».</li>
+            <li><b>Fournisseur</b> : la marque ou le magasin d'où vient le produit (souvent sur l'étiquette).</li>
+            <li><b>Référence</b> : le code sur l'étiquette (chiffres sous le code-barres). S'il n'y en a pas, écrire « sans réf. ».</li>
+            <li><b>Prix de départ</b> : le prix imprimé sur l'étiquette d'origine.</li>
+            <li><b>Prix réellement payé TTC</b> : ce que le magasin a vraiment payé (souvent moins cher : soldes, déstockage…). Demandez au professeur si vous ne le trouvez pas.</li>
+            <li><b>Montant</b> = Quantité × Prix réellement payé TTC. Exemple : 4 bodys payés 3,50 € → 4 × 3,50 = <b>14,00 €</b>.</li>
+            <li><b>Prix de vente envisagé</b> : le prix auquel le LB Shop pourrait le vendre. Il doit être <b>plus haut que le prix payé</b> et en général <b>plus bas que le prix de départ</b>. Pensez au prix psychologique : 4,90 € plutôt que 5,00 €.</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.tool{margin-top:20px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:14px}
+.toolbar label{font-weight:700;font-size:15px;display:grid;gap:4px}
+.toolbar .sel{width:auto;min-width:150px}
+table.inv{border-collapse:collapse;width:100%;min-width:1150px;font-size:15px}
+table.inv th{background:var(--fir);color:#fff;text-align:left;padding:10px 8px;font-size:14px;vertical-align:bottom}
+table.inv td{padding:4px;border-bottom:1px solid var(--line);vertical-align:middle}
+table.inv input,table.inv select{min-height:40px;padding:6px 8px;font-size:15px}
+table.inv td.num input{text-align:right}
+table.inv td.mt{text-align:right;font-weight:800;white-space:nowrap;padding-right:10px}
+table.inv tfoot td{background:var(--greenbg);font-weight:800;padding:10px 8px}
+.del{min-height:40px;width:40px;padding:0;border-radius:50%;background:transparent;color:var(--red);border-color:var(--red)}
+.kpis{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.kpi{background:var(--fir);color:#fff;border-radius:14px;padding:10px 16px}
+.kpi b{display:block;font-size:26px;color:var(--gold);white-space:nowrap}
+.msg{font-weight:700;color:var(--fir2);min-height:24px}
+</style>
+<section class="band" style="padding-top:0;background:var(--redbg)">
+  <div class="wrap">
+    <div class="card tool" id="invTool">
+      <h3>📋 Tableau d'inventaire à remplir</h3>
+      <div class="toolbar noprint">
+        <label>Groupe<select id="invG" class="sel"><option value="1">Groupe 1 (8h–10h)</option><option value="2">Groupe 2 (10h–12h)</option></select></label>
+        <label>Équipe<select id="invE" class="sel"><option value="1">Équipe 1</option><option value="2">Équipe 2</option><option value="3">Équipe 3</option></select></label>
+        <label style="flex:1 1 200px">Noms des élèves<input id="invNoms" placeholder="Prénoms des 4 élèves"></label>
+      </div>
+      <p id="invCats" class="note"></p>
+      <div class="kpis"><div class="kpi">Produits différents<b id="kRef">0</b></div><div class="kpi">Articles en stock<b id="kQte">0</b></div><div class="kpi">Valeur du stock (prix payé)<b id="kMt">0,00 €</b></div></div>
+      <div class="scroll">
+        <table class="inv" id="inv">
+          <thead><tr><th style="width:170px">Catégorie</th><th>Dénomination</th><th style="width:130px">Fournisseur</th><th style="width:110px">Référence</th><th style="width:105px">Prix de départ (étiquette)</th><th style="width:80px">Quantité</th><th style="width:110px">Prix réellement payé TTC</th><th style="width:105px">Montant</th><th style="width:110px">Prix de vente envisagé</th><th class="noprint" style="width:48px"></th></tr></thead>
+          <tbody></tbody>
+          <tfoot><tr><td colspan="5">Total</td><td id="tQ" style="text-align:right">0</td><td></td><td id="tM" style="text-align:right;white-space:nowrap">0,00 €</td><td colspan="2"></td></tr></tfoot>
+        </table>
+      </div>
+      <div class="toolbar noprint" style="margin-top:14px">
+        <button id="addRow">+ Ajouter un produit</button>
+        <button class="ghost" id="csvInv">Télécharger pour Excel</button>
+        <button class="ghost" id="copyInv">Copier le tableau</button>
+        <button id="saveInv" style="background:var(--red);border-color:var(--red)">💾 Enregistrer mon travail (fichier)</button>
+        <label class="ghost" style="display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--fir2);font-weight:800;cursor:pointer">📂 Reprendre mon travail<input type="file" id="loadInv" accept=".json,application/json" style="display:none"></label>
+        <button class="ghost" id="printInv">Imprimer</button>
+        <button class="ghost" id="resetInv" style="color:var(--red);border-color:var(--red)">Vider le tableau</button>
+      </div>
+      <p class="msg noprint" id="invMsg" aria-live="polite"></p>
+      <div class="note">
+        <b>⚠️ À la fin de chaque séance : « Enregistrer mon travail (fichier) »</b>, puis rangez le fichier dans votre espace (ENT, clé USB, dossier de la classe). La semaine suivante, cliquez sur « Reprendre mon travail » et choisissez ce fichier : tout revient, même sur un autre ordinateur.<br>
+        <small>La page garde aussi une copie automatique dans le navigateur, mais elle peut disparaître (session effacée, autre poste, navigation privée) : le fichier est la vraie sauvegarde.</small>
+      </div>
+      <div id="copyBox" class="noprint" hidden style="margin-top:12px"><p style="margin:0 0 6px;font-weight:700">Le texte est sélectionné : faites Ctrl+C, puis Ctrl+V dans Excel.</p><textarea id="copyTxt" rows="6" readonly style="font-family:monospace;font-size:14px"></textarea></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.m2{background:var(--greenbg)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:600px){.duo{grid-template-columns:1fr}}
+.turn{background:var(--card);border-radius:12px;padding:10px 12px;border-left:6px solid var(--red)}
+.cc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center}
+.ccard{background:var(--fir);color:#fff;border-radius:18px;padding:18px 20px;min-height:120px;position:relative}
+.ccard .xmas{font-size:28px;color:var(--gold)}
+.vente{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.vente li{background:var(--card);border-radius:12px;padding:10px 12px;border:1px solid var(--line)}
+.vente b{color:var(--red)}
+</style>
+<section class="band m2" id="mission2">
+  <div class="wrap">
+    <div class="mhead"><span class="badge" style="background:var(--fir2)">Mission 2</span><h2>Le vendeur de Noël</h2></div>
+    <div class="grid2">
+      <div class="card">
+        <h3>🎯 Ce que vous devez faire</h3>
+        <p style="margin-top:0">Les premiers clients arrivent bientôt : chaque vendeur doit connaître au moins un produit sur le bout des doigts et savoir mener une vente du « Bonjour » au « Joyeuses fêtes ».</p>
+        <ol class="steps">
+          <li><span>Je choisis <b>un produit du LB Shop</b> que j'aimerais vendre comme cadeau de Noël.</span></li>
+          <li><span>Je remplis ma <b>fiche produit</b> (modèle ci-dessous, comme dans le dossier PFMP).</span></li>
+          <li><span>Je prépare 3 arguments, 5 questions de découverte et ma réponse à 2 objections.</span></li>
+          <li><span>Avec mon binôme, on tire une <b>carte client de Noël</b> et on répète une fois.</span></li>
+          <li><span>On se <b>filme</b> : je suis le vendeur, puis j'échange et je deviens le client.</span></li>
+          <li><span>Je regarde ma vidéo et je remplis la grille d'auto-évaluation.</span></li>
+        </ol>
+        <p class="comp">C1.0 Communication · C1.2 Réaliser la vente dans un cadre omnicanal · A1-T2 à T8 : prise de contact, découverte, conseil, argumentation et objections, vente additionnelle, conclusion.</p>
+      </div>
+      <div class="card">
+        <h3>🎬 Le tournage en binôme</h3>
+        <p style="margin-top:0">Vous travaillez <b>à deux</b>. Chacun prépare sa propre fiche produit, puis vous jouez deux scènes : chacun est vendeur une fois et client une fois. Vous vous filmez vous-mêmes.</p>
+        <div class="duo">
+          <div class="turn"><b>Scène 1</b> · l'élève A vend son produit, l'élève B joue le client (carte client de Noël)</div>
+          <div class="turn"><b>Scène 2</b> · on échange : B vend son produit, A joue le client (nouvelle carte)</div>
+        </div>
+        <details class="help">
+          <summary>📱 Règles du tournage</summary>
+          <ul>
+            <li>On filme avec la tablette ou le téléphone prévu par le professeur, posé sur un support (trépied, étagère, pile de livres), à l'horizontale, et on vérifie que les deux élèves et le produit sont dans l'image avant de lancer l'enregistrement.</li>
+            <li>Vidéo de 3 à 5 minutes, dans le magasin, devant le produit.</li>
+            <li>Les vidéos restent dans la classe : elles servent uniquement à s'améliorer, on ne les publie pas.</li>
+            <li>Un élève qui ne souhaite pas être filmé peut être enregistré en audio seulement.</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:20px">
+      <h3>🎅 Carte client de Noël</h3>
+      <div class="cc">
+        <div class="ccard" id="ccard" aria-live="polite"><div class="xmas">Tirez une carte</div><div>Le client joue ce personnage pendant la vente.</div></div>
+        <button class="red noprint" id="draw">Tirer une carte</button>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:20px">
+      <h3>🧭 Les étapes de la vente à respecter pendant le film</h3>
+      <ol class="vente">
+        <li><b>1. Prise de contact</b> · sourire, « Bonjour, bienvenue au LB Shop ! », se rendre disponible.</li>
+        <li><b>2. Découverte des besoins</b> · questions ouvertes : pour qui ? quel âge ? quel budget ? quels goûts ?</li>
+        <li><b>3. Reformulation</b> · « Si je comprends bien, vous cherchez… »</li>
+        <li><b>4. Présentation et argumentation</b> · caractéristique → avantage → preuve (on montre le produit !).</li>
+        <li><b>5. Traitement des objections</b> · on écoute, on rassure, on répond avec un argument.</li>
+        <li><b>6. Vente additionnelle</b> · paquet cadeau, carte, produit complémentaire.</li>
+        <li><b>7. Conclusion et prise de congé</b> · encaissement, « Joyeuses fêtes, à bientôt ! »</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+.fiche{display:grid;gap:16px}
+.fsec{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.fsec>h4{margin:0;background:var(--fir);color:#fff;padding:10px 14px;font-size:17px}
+.frow{display:grid;grid-template-columns:13em minmax(0,1fr);border-top:1px solid var(--line)}
+.frow:first-of-type{border-top:0}
+.frow>label{padding:10px 14px;font-weight:700;font-size:15px;background:var(--greenbg)}
+.frow>div{padding:6px}
+.frow input,.frow textarea{border:0;background:transparent}
+.frow textarea{min-height:44px;resize:vertical}
+@media(max-width:600px){.frow{grid-template-columns:1fr}.frow>label{padding:8px 12px 4px}}
+.photo{display:grid;place-items:center;min-height:170px;background:var(--bg);border:2px dashed var(--line);border-radius:12px;margin:8px;overflow:hidden}
+.photo img{max-width:100%;max-height:260px}
+table.arg{width:100%;border-collapse:collapse;min-width:640px}
+table.arg th{background:var(--goldbg);text-align:left;padding:8px;font-size:14px}
+table.arg td{border-top:1px solid var(--line);padding:4px}
+table.arg textarea{border:0;background:transparent;min-height:56px;resize:vertical}
+.ex{font-size:14px;color:var(--mute);padding:8px 14px;font-style:italic}
+</style>
+<section class="band" style="background:var(--greenbg);padding-top:0">
+  <div class="wrap">
+    <div class="card" id="ficheCard">
+      <h3>📝 Ma fiche produit</h3>
+      <div class="toolbar noprint">
+        <label style="flex:1 1 220px">Mon prénom et nom<input id="fNom" placeholder="Ex. : Lina B." list="fList"></label>
+        <datalist id="fList"></datalist>
+        <label>Groupe<select id="fGE" class="sel"><option>Groupe 1 (8h–10h)</option><option>Groupe 2 (10h–12h)</option></select></label>
+        <label style="flex:1 1 200px">Mon binôme<input id="f_binome" data-f placeholder="Prénom de mon binôme"></label>
+        <button id="fLoad" class="ghost">Ouvrir ma fiche</button>
+      </div>
+      <p class="comp" style="margin-top:0">Tapez votre nom puis « Ouvrir ma fiche » : la fiche s'enregistre automatiquement sous votre nom, sur cet ordinateur.</p>
+
+      <div class="fiche" id="fiche">
+        <div class="fsec"><h4>Identification du produit</h4>
+          <div class="photo" id="photoBox"><label style="text-align:center;cursor:pointer;padding:16px"><b>📷 Ajouter la photo du produit</b><br><small>Prenez la photo puis choisissez le fichier</small><input type="file" accept="image/*" id="fPhoto" style="display:none"></label></div>
+          <div class="frow"><label for="f_nomp">Nom du produit</label><div><input id="f_nomp" data-f></div></div>
+          <div class="frow"><label for="f_marque">Marque</label><div><input id="f_marque" data-f></div></div>
+          <div class="frow"><label for="f_ref">Modèle ou référence</label><div><input id="f_ref" data-f></div></div>
+          <div class="frow"><label for="f_origine">Origine de fabrication</label><div><input id="f_origine" data-f placeholder="Pays indiqué sur l'étiquette"></div></div>
+        </div>
+        <div class="fsec"><h4>Caractéristiques techniques (à adapter au produit)</h4>
+          <div class="frow"><label for="f_mat">Matière / composition</label><div><input id="f_mat" data-f></div></div>
+          <div class="frow"><label for="f_col">Coloris possibles</label><div><input id="f_col" data-f></div></div>
+          <div class="frow"><label for="f_dim">Dimensions</label><div><input id="f_dim" data-f></div></div>
+          <div class="frow"><label for="f_poids">Poids</label><div><input id="f_poids" data-f></div></div>
+          <div class="frow"><label for="f_util">Utilisation / conservation</label><div><input id="f_util" data-f></div></div>
+          <div class="frow"><label for="f_taille">Tailles / format</label><div><input id="f_taille" data-f></div></div>
+          <div class="frow"><label for="f_entr">Entretien, nettoyage</label><div><input id="f_entr" data-f></div></div>
+          <div class="frow"><label for="f_acc">Accessoires</label><div><input id="f_acc" data-f></div></div>
+        </div>
+        <div class="fsec"><h4>Caractéristiques commerciales</h4>
+          <div class="frow"><label for="f_ttc">Prix TTC (€)</label><div><input id="f_ttc" data-f inputmode="decimal" placeholder="Ex. : 14,90"></div></div>
+          <div class="frow"><label for="f_tva">Taux de TVA</label><div><select id="f_tva" data-f><option value="20">20 %</option><option value="5.5">5,5 %</option><option value="10">10 %</option></select></div></div>
+          <div class="frow"><label>Prix HT (calculé)</label><div><output id="f_ht" style="display:block;padding:10px;font-weight:800">—</output></div></div>
+          <div class="frow"><label for="f_gar">Garantie</label><div><input id="f_gar" data-f placeholder="Ex. : garantie légale de conformité 2 ans"></div></div>
+          <div class="frow"><label for="f_sav">Service après-vente</label><div><input id="f_sav" data-f></div></div>
+        </div>
+        <div class="fsec"><h4>Caractéristiques psychologiques</h4>
+          <div class="frow"><label for="f_cible">Clientèle ciblée</label><div><input id="f_cible" data-f></div></div>
+          <div class="ex">SONCASE : écrivez pour chaque lettre ce qui peut donner envie d'acheter ce produit.</div>
+          <div id="soncase"></div>
+        </div>
+        <div class="fsec"><h4>Ventes au rebond</h4>
+          <div class="frow"><label for="f_compl">Produit(s) complémentaire(s)</label><div><input id="f_compl" data-f placeholder="Qui s'utilise avec le produit (ex. : piles, paquet cadeau)"></div></div>
+          <div class="frow"><label for="f_suppl">Produit(s) supplémentaire(s)</label><div><input id="f_suppl" data-f placeholder="Autre produit qui peut aussi plaire"></div></div>
+        </div>
+        <div class="fsec"><h4>Mon argumentaire (3 arguments)</h4>
+          <div class="scroll"><table class="arg"><thead><tr><th>Caractéristique</th><th>Avantage pour le client</th><th>Preuve</th><th>Argument rédigé (ce que je dis)</th></tr></thead><tbody id="argB"></tbody></table></div>
+          <div class="ex">Exemple : « Poupée de 27 cm » → « Facile à manipuler » → « Taille sur la boîte » → « Avec ses 27 cm, elle est facile à prendre en main et à emporter. »</div>
+        </div>
+        <div class="fsec"><h4>Mes questions de découverte</h4><div id="qB"></div></div>
+        <div class="fsec"><h4>Freins à l'achat et mes réponses</h4>
+          <div class="scroll"><table class="arg"><thead><tr><th>Ce que le client peut dire (objection)</th><th>Ma réponse</th></tr></thead><tbody id="objB"></tbody></table></div>
+        </div>
+      </div>
+      <div class="toolbar noprint" style="margin-top:14px">
+        <button id="fSave" style="background:var(--red);border-color:var(--red)">💾 Enregistrer ma fiche (fichier)</button>
+        <label style="display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--fir2);font-weight:800;cursor:pointer">📂 Reprendre ma fiche<input type="file" id="fOpen" accept=".json,application/json" style="display:none"></label>
+        <button id="fCopy" class="ghost">Copier ma fiche (texte)</button><button id="fPrint" class="ghost">Imprimer</button>
+      </div>
+      <p class="note" style="margin-bottom:0"><b>⚠️ Avant de partir : « Enregistrer ma fiche (fichier) »</b> et rangez le fichier dans votre espace. La fiche contient aussi votre auto-évaluation.</p>
+      <div id="fCopyBox" class="noprint" hidden style="margin-top:12px"><p style="margin:0 0 6px;font-weight:700">Le texte est sélectionné : faites Ctrl+C, puis Ctrl+V dans Word.</p><textarea id="fCopyTxt" rows="6" readonly style="font-family:monospace;font-size:14px"></textarea></div>
+      <p class="msg noprint" id="fMsg" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+table.eval{width:100%;border-collapse:collapse;min-width:620px}
+table.eval th,table.eval td{border-bottom:1px solid var(--line);padding:8px;text-align:left}
+table.eval th.c,table.eval td.c{text-align:center;width:70px}
+table.eval input{width:22px;min-height:22px;accent-color:#c4122f}
+footer{background:var(--fir);color:#fff;text-align:center}
+footer .xmas{font-size:clamp(36px,6vw,60px);color:var(--gold)}
+</style>
+<section class="band" style="background:var(--greenbg);padding-top:0">
+  <div class="wrap">
+    <div class="card">
+      <h3>⭐ Grille d'auto-évaluation (après avoir regardé ma vidéo)</h3>
+      <p class="comp" style="margin-top:0">TI : très insuffisant · I : insuffisant · S : satisfaisant · TS : très satisfaisant</p>
+      <div class="scroll"><table class="eval" id="evalT"><thead><tr><th>Critère</th><th class="c">TI</th><th class="c">I</th><th class="c">S</th><th class="c">TS</th></tr></thead><tbody></tbody></table></div>
+      <label style="display:grid;gap:6px;margin-top:12px;font-weight:700">Ce que je ferai mieux la prochaine fois<textarea id="evalTxt" data-f2></textarea></label>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="xmas">Joyeuses fêtes à toute la 1re MCV A !</div>
+  <p>Bon travail au LB Shop, et belles vacances de Noël.</p>
+</footer>
+
+<script>
+{
+const CATS=["Textile bébé (24 à 36 mois, soit 2 à 3 ans)","Textile enfant","Textile femme","Jeux / jouets","Linge de maison","Art de la table","Bijoux","Décoration","Autre"];
+const TEAMS=["G1E1","G1E2","G1E3","G2E1","G2E2","G2E3"];
+const TNAME=t=>`Groupe ${t[1]} · Équipe ${t[3]}`;
+const DEF_REP={G1E1:0,G1E2:1,G1E3:2,G2E1:3,G2E2:4,G2E3:5};
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num=v=>{const n=parseFloat(String(v??"").replace(/\s/g,"").replace(",","."));return isNaN(n)?0:n};
+const eur=n=>n.toLocaleString("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:2})+" €";
+const $=id=>document.getElementById(id);
+
+/* neige */
+const sn=$("snow");sn.innerHTML=Array.from({length:40},()=>`<i style="left:${Math.random()*100}%;animation-duration:${6+Math.random()*8}s;animation-delay:${-Math.random()*12}s;transform:scale(${.5+Math.random()})"></i>`).join("");
+
+/* répartition */
+let rep=ls.get("lbnoel_rep1",DEF_REP);
+function drawRep(){
+  $("repTable").innerHTML="<tr><th>Équipe</th><th>Catégorie à inventorier</th></tr>"+TEAMS.map(t=>`<tr><td style="white-space:nowrap"><b>${TNAME(t)}</b> <span class="comp">${t[1]==="1"?"8h–10h":"10h–12h"}</span></td><td><select data-t="${t}">${CATS.map((n,i)=>`<option value="${i}"${rep[t]===i?" selected":""}>${esc(n)}</option>`).join("")}</select></td></tr>`).join("");
+  const used=new Set(Object.values(rep)),left=CATS.filter((c,i)=>!used.has(i));
+  const dup=CATS.filter((c,i)=>Object.values(rep).filter(v=>v===i).length>1);
+  $("repLeft").innerHTML=(left.length?`Catégories non traitées pendant ces deux séances : <b>${left.map(esc).join("</b>, <b>")}</b>.`:"Toutes les catégories sont attribuées.")+(dup.length?` <br>⚠️ Attention, deux équipes ont la même catégorie : <b>${dup.map(esc).join("</b>, <b>")}</b>.`:"");
+}
+$("repTable").addEventListener("change",e=>{const s=e.target;if(!s.dataset.t)return;rep[s.dataset.t]=+s.value;ls.set("lbnoel_rep1",rep);drawRep();loadInv()});
+drawRep();
+
+/* inventaire */
+const COLS=["cat","den","four","ref","pd","q","pp","mt","pv"];
+const team=()=>`G${$("invG").value}E${$("invE").value}`;
+const key=()=>"lbnoel_inv_"+team();
+function teamCats(){const i=rep[team()];return i===undefined?[]:[CATS[i]]}
+function rowHTML(r){
+  const cats=teamCats();const list=[...new Set([...cats,...CATS])];
+  return `<tr><td><select data-c="cat">${list.map(c=>`<option${c===r.cat?" selected":""}>${esc(c)}</option>`).join("")}</select></td>
+  <td><input data-c="den" value="${esc(r.den)}" placeholder="Nom précis"></td><td><input data-c="four" value="${esc(r.four)}"></td><td><input data-c="ref" value="${esc(r.ref)}"></td>
+  <td class="num"><input data-c="pd" inputmode="decimal" value="${esc(r.pd)}"></td><td class="num"><input data-c="q" inputmode="numeric" value="${esc(r.q)}"></td>
+  <td class="num"><input data-c="pp" inputmode="decimal" value="${esc(r.pp)}"></td><td class="mt"></td>
+  <td class="num"><input data-c="pv" inputmode="decimal" value="${esc(r.pv)}"></td><td class="noprint"><button class="del" title="Supprimer la ligne" aria-label="Supprimer la ligne">✕</button></td></tr>`;
+}
+const blank=()=>({cat:teamCats()[0]||CATS[0],den:"",four:"",ref:"",pd:"",q:"",pp:"",pv:""});
+function readRows(){return [...$("inv").tBodies[0].rows].map(tr=>{const o={};tr.querySelectorAll("[data-c]").forEach(el=>o[el.dataset.c]=el.value);return o})}
+function calc(){
+  let tq=0,tm=0,n=0;
+  [...$("inv").tBodies[0].rows].forEach(tr=>{const q=num(tr.querySelector('[data-c="q"]').value),p=num(tr.querySelector('[data-c="pp"]').value),m=q*p;tr.querySelector(".mt").textContent=(q||p)?eur(m):"";tq+=q;tm+=m;if(tr.querySelector('[data-c="den"]').value.trim())n++});
+  $("tQ").textContent=tq;$("tM").textContent=eur(tm);$("kRef").textContent=n;$("kQte").textContent=tq;$("kMt").textContent=eur(tm);
+}
+function save(){ls.set(key(),{noms:$("invNoms").value,rows:readRows()});calc()}
+function loadInv(){
+  const d=ls.get(key(),null);const rows=d&&d.rows&&d.rows.length?d.rows:[blank(),blank(),blank()];
+  $("inv").tBodies[0].innerHTML=rows.map(rowHTML).join("");$("invNoms").value=d?d.noms||"":"";
+  const c=teamCats();$("invCats").innerHTML=`<b>${TNAME(team())}</b> · votre catégorie : <b>${c.map(esc).join("")||"à attribuer"}</b>`;calc();
+}
+$("inv").addEventListener("input",save);$("inv").addEventListener("change",save);$("invNoms").addEventListener("input",save);
+$("inv").addEventListener("click",e=>{if(e.target.classList.contains("del")){e.target.closest("tr").remove();save()}});
+$("invG").onchange=$("invE").onchange=()=>{ls.set("lbnoel_last",team());loadInv()};
+$("addRow").onclick=()=>{$("inv").tBodies[0].insertAdjacentHTML("beforeend",rowHTML(blank()));save();$("inv").tBodies[0].lastElementChild.querySelector('[data-c="den"]').focus()};
+let armed=false;
+$("resetInv").onclick=()=>{if(!armed){armed=true;$("invMsg").textContent="Cliquez encore une fois sur « Vider le tableau » pour confirmer.";setTimeout(()=>armed=false,4000);return}armed=false;ls.set(key(),null);loadInv();$("invMsg").textContent="Tableau vidé."};
+const say=(id,t)=>{$(id).textContent=t;setTimeout(()=>$(id).textContent="",5000)};
+/* copie robuste : presse-papiers, sinon ancienne méthode, sinon zone de texte à copier à la main */
+async function copyText(txt,msgId,boxId,areaId){
+  try{await navigator.clipboard.writeText(txt);say(msgId,"Copié ! Collez avec Ctrl+V.");return}catch(e){}
+  const ta=$(areaId);ta.value=txt;$(boxId).hidden=false;ta.focus();ta.select();
+  let ok=false;try{ok=document.execCommand("copy")}catch(e){}
+  say(msgId,ok?"Copié ! Collez avec Ctrl+V.":"Faites Ctrl+C sur le texte sélectionné ci-dessous.");
+}
+function download(name,text,mime){
+  try{const u=URL.createObjectURL(new Blob([text],{type:mime}));const a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);return true}catch(e){return false}
+}
+const slug=s=>String(s).normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^A-Za-z0-9]+/g,"_").replace(/^_|_$/g,"")||"eleve";
+const H=["Catégorie","Dénomination","Fournisseur","Référence","Prix de départ (étiquette)","Quantité","Prix réellement payé TTC","Montant","Prix de vente envisagé"];
+const filled=()=>readRows().filter(r=>r.den||r.q);
+const mtOf=r=>(num(r.q)*num(r.pp)).toFixed(2).replace(".",",");
+$("copyInv").onclick=()=>{
+  const lines=[TNAME(team())+" — "+$("invNoms").value,H.join("\t"),...filled().map(r=>[r.cat,r.den,r.four,r.ref,r.pd,r.q,r.pp,mtOf(r),r.pv].join("\t"))];
+  copyText(lines.join("\n"),"invMsg","copyBox","copyTxt");
+};
+$("csvInv").onclick=()=>{
+  const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
+  const lines=[[TNAME(team()),$("invNoms").value].map(q).join(";"),H.map(q).join(";"),...filled().map(r=>[r.cat,r.den,r.four,r.ref,r.pd,r.q,r.pp,mtOf(r),r.pv].map(q).join(";"))];
+  const ok=download(`Inventaire_${team()}.csv`,"﻿"+lines.join("\r\n"),"text/csv;charset=utf-8");
+  say("invMsg",ok?"Fichier Excel téléchargé (dossier Téléchargements). Si rien n'apparaît, ouvrez la page depuis son adresse internet.":"Téléchargement impossible ici.");
+};
+$("saveInv").onclick=()=>{
+  const d={type:"lbnoel-inventaire",equipe:team(),noms:$("invNoms").value,rows:readRows(),date:new Date().toLocaleString("fr-FR")};
+  const ok=download(`LBShop_inventaire_${team()}.json`,JSON.stringify(d),"application/json");
+  say("invMsg",ok?`Fichier « LBShop_inventaire_${team()}.json » enregistré dans Téléchargements : rangez-le dans votre espace !`:"Téléchargement impossible ici.");
+};
+$("loadInv").onchange=e=>{
+  const f=e.target.files[0];if(!f)return;const rd=new FileReader();
+  rd.onload=()=>{try{const d=JSON.parse(rd.result);if(d.type!=="lbnoel-inventaire")throw 0;
+    $("invG").value=d.equipe[1];$("invE").value=d.equipe[3];ls.set("lbnoel_last",d.equipe);ls.set("lbnoel_inv_"+d.equipe,{noms:d.noms,rows:d.rows});loadInv();say("invMsg",`Travail repris : ${TNAME(d.equipe)} (enregistré le ${d.date||"?"}).`)}
+    catch(err){say("invMsg","Ce fichier n'est pas une sauvegarde d'inventaire du LB Shop.")}};
+  rd.readAsText(f);e.target.value="";
+};
+const doPrint=id=>{try{window.print()}catch(e){};say(id,"Si rien ne s'ouvre, ouvrez la page dans le navigateur (hors de Claude) pour imprimer.")};
+$("printInv").onclick=()=>doPrint("invMsg");
+const last=ls.get("lbnoel_last","G1E1");$("invG").value=last[1];$("invE").value=last[3];loadInv();
+
+/* cartes client */
+const CLIENTS=[["Mamie Josiane, 68 ans","Cherche un cadeau pour sa petite-fille de 2 ans et demi. Budget : 15 €. Elle hésite beaucoup et trouve que « tout est cher »."],
+["Karim, 35 ans, pressé","Doit trouver un cadeau pour sa femme avant ce soir. Ne sait pas du tout quoi offrir. Budget : 30 €."],
+["Chloé, 16 ans","Veut offrir quelque chose à sa meilleure amie pour le Secret Santa de la classe. Budget maximum : 10 €."],
+["Monsieur Bernard, 50 ans","Prépare la table du réveillon pour 8 personnes. Veut quelque chose de joli mais pratique. Demande si on peut échanger après Noël."],
+["Sarah, jeune maman","Cherche une tenue pour son fils de 3 ans pour le repas de Noël. Elle s'inquiète de la taille et de l'entretien."],
+["Léo, 25 ans, indécis","Veut décorer son premier appartement pour les fêtes. Dit souvent « je vais réfléchir… »."],
+["Madame Duval, fidèle cliente","Vient chaque semaine. Cherche un bijou pour sa sœur. Demande s'il y a une remise ou un paquet cadeau."],
+["Tonton Marc","Doit faire 4 petits cadeaux pour ses neveux et nièces (3 à 10 ans). Budget total : 40 €."]];
+let lastC=-1;
+$("draw").onclick=()=>{let i;do{i=Math.floor(Math.random()*CLIENTS.length)}while(i===lastC&&CLIENTS.length>1);lastC=i;$("ccard").innerHTML=`<div class="xmas">${esc(CLIENTS[i][0])}</div><div>${esc(CLIENTS[i][1])}</div>`};
+
+/* fiche produit */
+const SON=[["S","Sécurité"],["O","Orgueil"],["N","Nouveauté"],["C","Confort"],["A","Argent"],["S2","Sympathie"],["E","Environnement"]];
+$("soncase").innerHTML=SON.map(([k,l])=>`<div class="frow"><label for="f_s${k}">${k[0]} · ${l}</label><div><input id="f_s${k}" data-f></div></div>`).join("");
+$("argB").innerHTML=[1,2,3].map(i=>`<tr>${["c","a","p","r"].map(c=>`<td><textarea id="f_arg${i}${c}" data-f aria-label="Argument ${i}"></textarea></td>`).join("")}</tr>`).join("");
+$("qB").innerHTML=[1,2,3,4,5].map(i=>`<div class="frow"><label for="f_q${i}">Question ${i}</label><div><input id="f_q${i}" data-f placeholder="${["Vous cherchez un cadeau pour qui ?","Quel âge a la personne ?","Quel est votre budget ?","Qu'est-ce qu'elle aime ?","Souhaitez-vous un paquet cadeau ?"][i-1]}"></div></div>`).join("");
+$("objB").innerHTML=[1,2].map(i=>`<tr><td><textarea id="f_ob${i}" data-f placeholder="${i===1?"C'est trop cher…":"Je vais réfléchir…"}"></textarea></td><td><textarea id="f_or${i}" data-f></textarea></td></tr>`).join("");
+const EVAL=["Je souris, je salue et je me rends disponible (prise de contact)","Je pose des questions ouvertes et j'écoute (découverte)","Je reformule les besoins du client","Je propose un produit adapté au besoin","Mes arguments sont clairs et je montre le produit","Je réponds aux objections avec calme","Je propose une vente additionnelle (paquet cadeau, produit en plus)","Je conclus la vente et je prends congé poliment","Ma voix, ma posture et mon regard sont adaptés"];
+$("evalT").tBodies[0].innerHTML=EVAL.map((t,i)=>`<tr><td>${t}</td>${["TI","I","S","TS"].map(n=>`<td class="c"><input type="radio" name="ev${i}" value="${n}" aria-label="${n}"></td>`).join("")}</tr>`).join("");
+let photo="";
+const fKey=()=>"lbnoel_fiche_"+$("fNom").value.trim().toLowerCase();
+function ficheData(){const o={ge:$("fGE").value,photo,eval:{}};document.querySelectorAll("[data-f],[data-f2]").forEach(el=>o[el.id]=el.value);document.querySelectorAll("#evalT input:checked").forEach(el=>o.eval[el.name]=el.value);return o}
+function updHT(){const t=num($("f_ttc").value),r=num($("f_tva").value);$("f_ht").textContent=t?eur(t/(1+r/100)):"—"}
+function saveF(){if(!$("fNom").value.trim()){say("fMsg","Écrivez d'abord votre nom en haut pour enregistrer la fiche.");return}ls.set(fKey(),ficheData());const n=ls.get("lbnoel_noms",[]);const nm=$("fNom").value.trim();if(!n.includes(nm)){n.push(nm);ls.set("lbnoel_noms",n);fillList()}}
+function fillList(){$("fList").innerHTML=ls.get("lbnoel_noms",[]).map(n=>`<option value="${esc(n)}">`).join("")}
+function showPhoto(){$("photoBox").querySelector("img")?.remove();if(photo){const im=new Image();im.src=photo;im.alt="Photo du produit";$("photoBox").prepend(im)}}
+function loadF(){const d=ls.get(fKey(),null)||{};document.querySelectorAll("[data-f],[data-f2]").forEach(el=>{el.value=d[el.id]??(el.tagName==="SELECT"?el.options[0].value:"")});if(d.ge)$("fGE").value=d.ge;photo=d.photo||"";showPhoto();document.querySelectorAll("#evalT input").forEach(el=>el.checked=d.eval&&d.eval[el.name]===el.value);updHT();say("fMsg",d.ge?"Fiche retrouvée !":"Nouvelle fiche créée pour "+$("fNom").value.trim()+".")}
+$("fLoad").onclick=()=>{if($("fNom").value.trim())loadF();else say("fMsg","Écrivez votre nom.")};
+document.addEventListener("input",e=>{if(e.target.matches("[data-f],[data-f2]")){if(e.target.id==="f_ttc")updHT();if($("fNom").value.trim())saveF()}});
+document.addEventListener("change",e=>{if(e.target.matches("[data-f],#evalT input,#fGE")){updHT();if($("fNom").value.trim())saveF()}});
+$("fPhoto").onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image(),rd=new FileReader();rd.onload=()=>{im.onload=()=>{const c=document.createElement("canvas"),s=Math.min(1,600/Math.max(im.width,im.height));c.width=im.width*s;c.height=im.height*s;c.getContext("2d").drawImage(im,0,0,c.width,c.height);photo=c.toDataURL("image/jpeg",.7);showPhoto();if($("fNom").value.trim())saveF()};im.src=rd.result};rd.readAsDataURL(f)};
+$("fCopy").onclick=async()=>{const out=["FICHE PRODUIT — "+$("fNom").value+" ("+$("fGE").value+")"];document.querySelectorAll("#fiche .frow").forEach(r=>{const l=r.querySelector("label")?.textContent,v=r.querySelector("input,select,output")?.value??r.querySelector("output")?.textContent;out.push(l+" : "+(v||""))});out.push("Prix HT : "+$("f_ht").textContent);[1,2,3].forEach(i=>out.push(`Argument ${i} : ${$("f_arg"+i+"c").value} → ${$("f_arg"+i+"a").value} → ${$("f_arg"+i+"p").value} → « ${$("f_arg"+i+"r").value} »`));[1,2].forEach(i=>out.push(`Objection ${i} : ${$("f_ob"+i).value} → ${$("f_or"+i).value}`));copyText(out.join("\n"),"fMsg","fCopyBox","fCopyTxt")};
+$("fSave").onclick=()=>{
+  const nm=$("fNom").value.trim();if(!nm){say("fMsg","Écrivez d'abord votre nom en haut.");return}
+  const d=Object.assign({type:"lbnoel-fiche",nom:nm,date:new Date().toLocaleString("fr-FR")},ficheData());
+  const fn=`LBShop_fiche_${slug(nm)}.json`;const ok=download(fn,JSON.stringify(d),"application/json");
+  say("fMsg",ok?`Fichier « ${fn} » enregistré dans Téléchargements : rangez-le dans votre espace !`:"Téléchargement impossible ici.");
+};
+$("fOpen").onchange=e=>{
+  const f=e.target.files[0];if(!f)return;const rd=new FileReader();
+  rd.onload=()=>{try{const d=JSON.parse(rd.result);if(d.type!=="lbnoel-fiche")throw 0;$("fNom").value=d.nom;ls.set(fKey(),d);loadF();saveF();say("fMsg",`Fiche de ${d.nom} reprise (enregistrée le ${d.date||"?"}).`)}
+    catch(err){say("fMsg","Ce fichier n'est pas une fiche produit du LB Shop.")}};
+  rd.readAsText(f);e.target.value="";
+};
+$("fPrint").onclick=()=>doPrint("fMsg");
+fillList();
+}
+</script>
+</body>
+</html>
